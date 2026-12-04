@@ -2,6 +2,7 @@
 
 - [cisa malware raport](https://www.cisa.gov/sites/default/files/publications/MAR-10387061.r1.v1.CLEAR.pdf)
 - [vulnerable  WinRing0.sys ](https://www.virustotal.com/gui/file/11bd2c9f9e2397c9a16e0990e4ed2cf0679498fe0fd418a3dfdac60b5c160ee5/detection)
+- Download file -> Device invetory -> search for device -> three dots top right corner -> Live respons -> `getfile C:\myfile\1.txt`
 ```kql
 // Find a specific file - change date/time
 DeviceFileEvents
