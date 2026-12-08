@@ -5,10 +5,13 @@
   - Third number: tRP. "Row Precharge Time (TRP) measures the latency involved in opening a new row in memory."
   - Fourth number: tRAS. "Row Active Time (TRAS) measures the minimum amount of cycles a row must remain open to properly write data."
 
+<br>
+
+- [PreLoad](https://sourceforge.net/projects/preload/) - `sudo apt install preload && sudo systemctl enable preload` - preload is an adaptive readahead daemon. It monitors applications that users run, and by analyzing this data, predicts what applications users might run, and fetches those binaries and their dependencies into memory for faster startup times.
 - Enable [Zram](https://fosspost.org/enable-zram-on-linux-better-system-performance/) - which is a Linux kernel module that creates compressed block devices in RAM, allowing for more efficient use of memory by storing swap data in a compressed format. This helps improve performance, especially on systems with limited RAM, by reducing the need for slower disk-based swap. [Configure zram ](https://github.com/iver0/configure-zram)
   - https://linuxblog.io/running-out-of-ram-linux-add-zram/
   - Benchmark notes https://www.reddit.com/r/Fedora/comments/mzun99/new_zram_tuning_benchmarks/
-    ````shell
+    ```shell
     grep swap /etc/fstab      # Find out what the file is named and path, e.g. /swapfile
     swapoff /swapfile         # Now deactivate it. Display swap: swapon --show
     nano /etc/fstab           #Comment out swap file
@@ -21,7 +24,7 @@
     swapon --show
     NAME       TYPE      SIZE   USED PRIO
     /dev/zram0 partition 256M 102.3M  100     #If this shows it is configured correct. You are done!
-    ````
+    ```
 - Other
   - [alternatives are zswap and zcache](https://www.baeldung.com/linux/zram-zswap-zcache-comparison)
   - [utility zram-config ](https://github.com/ecdye/zram-config)
@@ -31,21 +34,21 @@
 
 - [mem-app.sh](https://github.com/Am0rphous/Bash/blob/master/Memory/mem-app.sh) - Bash memory script
 - [ps_memory.py](https://github.com/Am0rphous/Python/blob/main/Memory/ps_mem.py) - Python script to list applications and their ram usage
-  ````shell
+  ```shell
   cat /proc/meminfo       #shows memory info
   sudo dmidecode -t 17    #list Desktop Management Interface tabel for number 17
   free -h                 #human readable form
   free -b                 #bytes, k=kilobytes, m=megabytes =g=gigabytes
   vmstat
-  ````
+  ```
 - List memory usage per user
-  ````shell
+  ```shell
   ps hax -o rss,user | awk '{a[$2]+=$1;}END{for(i in a)print i" "int(a[i]/1024+0.5);}' | sort -rnk2
 
   sudo apt install smem
   smem -u -t -k
   ps -U root --no-headers  -o rss | (tr '\n' +; echo 0) | bc
-  ````
+  ```
 
 ## Swap
 - [SwapFaq Ubuntu Help](https://help.ubuntu.com/community/SwapFaq)
