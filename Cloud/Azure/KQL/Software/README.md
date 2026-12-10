@@ -12,6 +12,10 @@ Find fortinet stuff
 DeviceTvmSoftwareVulnerabilities
 | where tolower(SoftwareVendor) contains "forti"| project TenantId, DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel
 //| limit 20
+
+Check .NET version
+registry "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full\\Release"
+// (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full').Release
 ```
 
 ### WSL / Windows Subsystem for Linux
