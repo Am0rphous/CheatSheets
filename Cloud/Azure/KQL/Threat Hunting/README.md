@@ -1,12 +1,12 @@
 # Threat Hunting
 
-```shell
-<details> <summary> <h4> TEXT (Expand)</h4></summary>
-  
-```kql
-```
-</details>
-```
+
+      <details> <summary> <h4> TEXT (Expand)</h4></summary>
+        
+      ```kql
+      ```
+      </details>
+
 
 - [Which Devices are Internet Facing?](https://raw.githubusercontent.com/EEN421/KQL-Queries/refs/heads/Main/Which%20Devices%20are%20Internet%20Facing%3F.kql) **nice**
 
