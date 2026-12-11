@@ -42,3 +42,14 @@ union isfuzzy=true
 | order by TimeGenerated desc
 ```
 
+#### List servers with public IP
+```kql
+let targets = dynamic([
+    "server-111", "server-222", "server-333"
+]);
+DeviceInfo
+| where tolower(tostring(split(DeviceName, ".")[0])) in (targets)
+| summarize arg_max(Timestamp, *) by DeviceId
+| project DeviceName, IsInternetFacing, PublicIP, ExposureLevel, Timestamp
+| order by DeviceName asc
+```
