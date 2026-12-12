@@ -1,11 +1,14 @@
 # UFW - Uncomplicated Firewall
 
 for later:
-- [Link 1](https://www.configserverfirewall.com/ufw-ubuntu-firewall/ufw-allow-ip-address-ubuntu-firewall/)
-- [Link 2](https://linoxide.com/guide-ufw-firewall-ubuntu-16-10/)
+- https://www.configserverfirewall.com/ufw-ubuntu-firewall/ufw-allow-ip-address-ubuntu-firewall
+- https://linoxide.com/guide-ufw-firewall-ubuntu-16-10
 
-````shell
+```shell
 sudo apt install ufw && sudo ufw enable
+
+# Deny IGMP from router. This disables logging of IGMP
+sudo ufw deny from 10.0.0.1 to 224.0.0.1
 
 # Allow SSH only from your home network
 sudo ufw allow from 10.0.0.1/24 to any port 22 proto tcp
@@ -20,7 +23,7 @@ service rsyslog restart
 # These might be already default:
 sudo ufw default allow outgoing
 sudo ufw default deny incoming
-````
+```
 
 
 | Key/Command | Description |
